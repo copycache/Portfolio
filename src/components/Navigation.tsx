@@ -85,15 +85,7 @@ export function Navigation() {
               className="hidden h-9 bg-black/10 md:block dark:bg-white/15"
             />
             
-            <Tooltip>
-              <TooltipTrigger>
-                <ModeToggle />
-              </TooltipTrigger>
-
-              <TooltipContent side="bottom" sideOffset={8}>
-                Theme
-              </TooltipContent>
-            </Tooltip>
+            <ModeToggle />
           </div>
         </div>
       </nav>
