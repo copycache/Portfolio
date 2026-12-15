@@ -1,0 +1,90 @@
+---
+import "../../styles/global.css"
+import Layout from "@/layouts/main.astro"
+import { Badge } from "@/components/ui/badge"
+
+const sections = [
+  {
+    title: "1. Information you provide",
+    content:
+      "You can browse this portfolio without creating an account or submitting a form. If you contact Andre by email, the information in your message and your email address will be received and used to respond to you.",
+  },
+  {
+    title: "2. Information collected when you visit",
+    content:
+      "The site does not use advertising or analytics tools. The hosting provider may process basic technical information, such as your IP address, browser details, and requested pages, in server logs needed to deliver and protect the website. How long those logs are kept depends on the hosting provider.",
+  },
+  {
+    title: "3. Theme preference",
+    content:
+      "The site uses your browser's local storage to remember your light or dark theme preference. This setting stays in your browser and is not sent to the site. You can remove it by clearing this site's stored data in your browser; the site will then follow your device's color-scheme preference.",
+  },
+  {
+    title: "4. How information is used",
+    content:
+      "Information you send by email is used to reply to your inquiry and continue any conversation you initiate. Technical information handled by the hosting provider may be used to operate, secure, and troubleshoot the website.",
+  },
+  {
+    title: "5. Sharing and external links",
+    content:
+      "Andre does not sell personal information. Information may be processed by the hosting provider as needed to serve the site. This portfolio also links to third-party services, such as social and project websites; visiting those sites is subject to their own privacy policies and practices.",
+  },
+  {
+    title: "6. Retention and your choices",
+    content:
+      "Email correspondence is kept only for as long as reasonably needed to respond and maintain the conversation. You may ask about or request deletion of correspondence by emailing Andre. Browser storage can be cleared at any time using your browser settings.",
+  },
+  {
+    title: "7. Children’s privacy",
+    content:
+      "This portfolio is intended as a professional website and is not directed to children. It does not knowingly collect personal information from children through the site.",
+  },
+  {
+    title: "8. Changes to this policy",
+    content:
+      "This policy may be updated if the website or its practices change. The effective date above indicates when it was most recently revised.",
+  },
+  {
+    title: "9. Contact",
+    content:
+      "For questions or requests about this policy or your information, email austria.andrecarl@gmail.com.",
+  },
+]
+---
+
+<Layout content={{ title: "Privacy Policy | Andre Austria" }}>
+  <div class="mx-auto max-w-4xl p-5 pt-28 pb-12">
+    <div class="grid place-items-center content-center pb-10 text-center">
+      <Badge variant="secondary" className="mb-4">
+        Legal
+      </Badge>
+
+      <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">
+        Privacy Policy
+      </h2>
+
+      <p class="mt-2 text-lg text-muted-foreground sm:mt-4">
+        How this portfolio handles information
+      </p>
+
+      <p class="mt-3 text-sm text-muted-foreground">
+        Effective December 15, 2026
+      </p>
+    </div>
+
+    <div class="mb-8 rounded-xl border border-border bg-muted/30 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+      This policy explains what information may be handled when you visit Andre
+      Austria&rsquo;s portfolio, how it is used, and the choices available to
+      you.
+    </div>
+
+    <div class="divide-y divide-border border-y border-border">
+      {sections.map((section) => (
+        <section class="py-7">
+          <h3 class="text-xl font-semibold tracking-tight">{section.title}</h3>
+          <p class="mt-3 leading-7 text-muted-foreground">{section.content}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</Layout>

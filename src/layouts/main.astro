@@ -1,15 +1,140 @@
 ---
 import "@/styles/global.css"
+import { Button } from "@/components/ui/button"
+import { ChevronUp } from "lucide-react";
+import { Navigation } from "@/components/Navigation";
+
+const { content } = Astro.props;
+const currentYear = new Date().getFullYear();
 ---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+
+    const getThemePreference = () => {
+      const savedTheme = localStorage.getItem('theme');
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        return savedTheme;
+      }
+
+      return window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    };
+
+    const applyTheme = (theme) => {
+      root.classList.toggle('dark', theme === 'dark');
+    };
+
+    // Initialize theme
+    applyTheme(getThemePreference());
+
+    // Watch for theme changes
+    const observer = new MutationObserver(() => {
+      const theme = root.classList.contains('dark') ? 'dark' : 'light';
+
+      if (localStorage.getItem('theme') !== theme) {
+        localStorage.setItem('theme', theme);
+      }
+    });
+
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    // Listen for system theme changes if no manual preference exists
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    mediaQuery.addEventListener('change', (event) => {
+      if (!localStorage.getItem('theme')) {
+        applyTheme(event.matches ? 'dark' : 'light');
+      }
+    });
+  })();
+</script>
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Astro App</title>
+    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
+    <title>{content.title}</title>
   </head>
-  <body>
+
+  <body class="bg-white text-black transition-colors duration-300 dark:bg-black dark:text-white">
+    <header class="fixed top-0 left-0 w-full z-50">
+      <Navigation client:load />
+    </header>
+
     <slot />
+
+    <footer class="bg-white dark:bg-black transition-colors duration-300">
+      <!-- Top -->
+      <div class="border-t border-black/20 dark:border-white/10">
+        <div class="w-full h-full mx-auto px-5 max-w-5xl">
+          <div class="flex items-center justify-between py-4">
+            <p class="text-sm font-bold tracking-tight shrink-0">
+              Andre Austria
+            </p>
+
+            <a onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+              <Button
+                variant="default"
+                size="sm"
+                className="rounded-full"
+              >
+                BACK TO TOP <ChevronUp />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle -->
+      <div class="border-t border-black/20 dark:border-white/10">
+        <div class="w-full h-full mx-auto px-5 max-w-5xl">
+          <div class="pt-8 pb-4">
+            <p class="text-xs font-semibold tracking-wide text-muted-foreground">
+              HAVE A PROJECT IN MIND?
+            </p>
+
+            <div class="w-full flex items-center justify-start -mx-5 px-5 overflow-hidden">
+              <h2
+                class="select-none font-extrabold uppercase leading-[0.85] tracking-tight text-[18vw] sm:text-[13vw] lg:text-[9rem] text-transparent whitespace-nowrap"
+                style="-webkit-text-stroke: 1px rgba(128,128,128,.70);"
+              >
+                Let&rsquo;s Talk
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="border-t border-black/20 dark:border-white/10">
+        <div class="w-full h-full mx-auto px-5 max-w-6xl">
+          <div class="flex items-center justify-center py-4">
+            <p class="text-xs text-muted-foreground text-center">
+              <a href="/legal/terms" class="hover:text-black dark:hover:text-white transition-colors duration-300">
+                Terms
+              </a>
+
+              <span class="mx-1">|</span>
+
+              <a href="/legal/privacy" class="hover:text-black dark:hover:text-white transition-colors duration-300">
+                Privacy Policy
+              </a>
+
+              <span class="mx-1">|</span>
+
+              © {currentYear} Andre Austria. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

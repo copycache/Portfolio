@@ -1,0 +1,94 @@
+---
+import "../../styles/global.css"
+import Layout from "@/layouts/main.astro"
+import { Badge } from "@/components/ui/badge"
+
+const sections = [
+  {
+    title: "1. Use of this website",
+    content:
+      "This website is a personal portfolio owned and maintained by Andre Austria. You may browse the site, view project information, and use the provided links for legitimate personal or professional purposes.",
+  },
+  {
+    title: "2. Portfolio content",
+    content:
+      "All original portfolio text, visuals, project descriptions, and branding are owned by Andre Austria unless otherwise stated. Project names and trademarks belong to their respective owners. Please do not reproduce or present the content as your own without permission.",
+  },
+  {
+    title: "3. Project demonstrations",
+    content:
+      "Screenshots and descriptions are provided to showcase work and may differ from the current state of a third-party project or live service. Availability and accuracy of linked external websites are not guaranteed.",
+  },
+  {
+    title: "4. Intellectual property",
+    content:
+      "You may share links to this portfolio or reference the displayed work with proper attribution. For permission to reuse any original material, including design assets or source code, contact Andre before publication or distribution.",
+  },
+  {
+    title: "5. External links",
+    content:
+      "This website may link to GitHub, LinkedIn, social media, project sites, and other external resources. Those services operate under their own terms and privacy policies, and Andre is not responsible for their content or availability.",
+  },
+  {
+    title: "6. Acceptable use",
+    content:
+      "You agree not to misuse this website, disrupt its operation, attempt unauthorized access, scrape it in a harmful manner, or use its content for unlawful purposes.",
+  },
+  {
+    title: "7. Disclaimer",
+    content:
+      "The website and its content are provided on an \"as is\" and \"as available\" basis. While reasonable efforts are made to keep information accurate and current, no warranty is made regarding completeness, reliability, or suitability for a particular purpose.",
+  },
+  {
+    title: "8. Limitation of liability",
+    content:
+      "To the fullest extent permitted by law, Andre Austria will not be liable for any loss or damage arising from access to or use of this website, its content, or linked external services.",
+  },
+  {
+    title: "9. Changes",
+    content:
+      "These terms may be updated when the portfolio, its content, or applicable requirements change. The effective date below indicates the latest revision.",
+  },
+  {
+    title: "10. Contact",
+    content:
+      "For questions about these terms or requests concerning portfolio content, email austria.andrecarl@gmail.com.",
+  },
+]
+---
+
+<Layout content={{ title: "Terms | Andre Austria" }}>
+  <div class="mx-auto max-w-4xl p-5 pt-28 pb-12">
+    <div class="grid place-items-center content-center pb-10 text-center">
+      <Badge variant="secondary" className="mb-4">
+        Legal
+      </Badge>
+
+      <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">
+        Terms of Use
+      </h2>
+
+      <p class="mt-2 text-lg text-muted-foreground sm:mt-4">
+        Guidelines for using Andre Austria&rsquo;s portfolio website
+      </p>
+
+      <p class="mt-3 text-sm text-muted-foreground">
+        Effective December 15, 2026
+      </p>
+    </div>
+
+    <div class="mb-8 rounded-xl border border-border bg-muted/30 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+      By accessing or using this website, you agree to these terms. If you do
+      not agree, please discontinue use of the site.
+    </div>
+
+    <div class="divide-y divide-border border-y border-border">
+      {sections.map((section) => (
+        <section class="py-7">
+          <h3 class="text-xl font-semibold tracking-tight">{section.title}</h3>
+          <p class="mt-3 leading-7 text-muted-foreground">{section.content}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</Layout>

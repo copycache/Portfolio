@@ -1,36 +1,38 @@
-# Astro + React + TypeScript + shadcn/ui
+<h2>🛠 Getting Started</h2>
 
-This is a template for a new Astro project with React, TypeScript, and shadcn/ui.
-
-## Adding components
-
-To add components to your app, run the following command:
+1. Clone the project and install dependencies:
 
 ```bash
-npx shadcn@latest add button
+git clone https://andreaurstria.vercel.app/
+cd Portfolio Website
+npm install
 ```
 
-This will place the ui components in the `src/components` directory.
+<hr>
 
-## Using components
+<h2>⚙️ Setup Dependencies</h2>
 
-To use the components in your app, import them in an `.astro` file:
+2. Run the following command to install and build the project dependencies:
 
-```astro
----
-import { Button } from "@/components/ui/button"
----
+```bash
+npm run install
+npm run build
+```
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Astro App</title>
-  </head>
-  <body>
-    <div class="grid h-screen place-items-center content-center">
-      <Button>Button</Button>
-    </div>
-  </body>
-</html>
+<hr>
+
+<h2>📁 Project Configuration (Optional if the project has a server side)</h2>
+
+<p><em>(Optional if your project does not require server-side environment variables)</em></p>
+
+```text
+my-project/
+├─ public/
+├─ src/
+│  ├─ components/
+│  ├─ pages/
+│  ├─ layouts/
+├─ package.json
+├─ astro.config.mjs
+└─ .env
 ```
