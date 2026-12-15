@@ -51,7 +51,7 @@ const imageHandler = [
 import { Github } from "@thesvg/react"
 export function AboutMeSection() {
   return (
-    <div id="aboutMe" className="mx-auto max-w-4xl gap-12 p-5">
+    <div id="aboutMe" className="mx-auto max-w-4xl gap-12 p-5 mb-70">
       <Badge variant="secondary" className="mb-4">
         About Me
       </Badge>
@@ -199,7 +199,7 @@ export function TechStackSection() {
   const marqueeItems = useMemo(() => [...techStack, ...techStack], [])
 
   return (
-    <section className="mx-auto max-w-4xl gap-12 p-5">
+    <section className="mx-auto max-w-4xl gap-12 p-5 mb-70">
       <div className="grid place-items-center content-center">
         <Badge variant="secondary" className="mb-4">
           Tech Stack
@@ -360,7 +360,7 @@ export function ProjectSection() {
   }, [])
 
   return (
-    <section id="projects" className="mx-auto max-w-4xl gap-12 p-5">
+    <section id="projects" className="mx-auto max-w-4xl gap-12 p-5 mb-70">
       <div className="mb-12 grid place-items-center content-center">
         <Badge variant="secondary" className="mb-4">
           Projects
