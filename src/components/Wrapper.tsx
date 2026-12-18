@@ -532,7 +532,7 @@ export function ProjectSection() {
       )}
       <div className="mt-12 text-center">
         <a
-          href="https://github.com/copycache"
+          href="https://github.com/copycache?tab=repositories"
           target="_blank"
           rel="noopener noreferrer"
         >
